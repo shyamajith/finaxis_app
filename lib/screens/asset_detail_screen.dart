@@ -3,7 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../theme.dart'; // keep if you have kBlack, kGold; else replace with colors
 import '../widgets/simple_line_chart.dart';
-import 'package:finaxis_app/screens/assets_screen.dart';
+import '../models/asset_item.dart';
+
 
 // If you already have AssetItem in assets_screen.dart, import that file instead of redefining.
 // For convenience I include a minimal version here — remove if duplicated.

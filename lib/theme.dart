@@ -22,22 +22,23 @@ const double kPaddingSmall = 8.0;
 const double kPadding = 16.0;
 const double kCornerRadius = 12.0;
 
-// --- Text styles (using fallback font; your pubspec already contains Poppins if assets present) ---
-final TextTheme _textTheme = const TextTheme(
-  titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-  titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-  bodyMedium: TextStyle(fontSize: 14),
-  bodySmall: TextStyle(fontSize: 12),
+// --- Text styles (use final instead of const to avoid web-init issues) ---
+final TextTheme _textTheme = TextTheme(
+  titleLarge: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+  titleMedium: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+  bodyMedium: const TextStyle(fontSize: 14),
+  bodySmall: const TextStyle(fontSize: 12),
 );
 
 // --- App theme (dark) ---
+// Use a runtime ThemeData (final) and avoid 'const' AppBarTheme here.
 final ThemeData finaxisTheme = ThemeData(
   brightness: Brightness.dark,
   scaffoldBackgroundColor: kBlack,
   primaryColor: kGold,
   splashColor: kGold.withOpacity(0.12),
   highlightColor: kGold.withOpacity(0.08),
-  appBarTheme: const AppBarTheme(
+  appBarTheme: AppBarTheme(
     backgroundColor: kBlack,
     elevation: 0,
     foregroundColor: Colors.white,
@@ -52,7 +53,6 @@ final ThemeData finaxisTheme = ThemeData(
     displayColor: Colors.white,
   ),
   iconTheme: const IconThemeData(color: Colors.white70),
-  // small button style used across screens
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: kGold,
